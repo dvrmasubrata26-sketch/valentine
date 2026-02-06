@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1e8, #fff0f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 380px;
+  padding: 30px 22px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  animation: fadeIn 0.8s ease;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+button {
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #eee;
+}
+
+#letter {
+  display: none;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #333;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="question">
+  <h1>Will you be my Valentine? 💖</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<div class="card" id="letter">
+  <h1>My Love ❤️</h1>
+  <p>
+    I’ve been loving your company in my life more than I can ever explain.<br><br>
+    You make everything feel lighter, happier, and meaningful.<br><br>
+    I want you in my life today, tomorrow, and for the rest of my life.
+    I care for you deeply, I choose you every time, and I want to be definite with you.<br><br>
+    <strong>I love you. 💕</strong>
+  </p>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const letter = document.getElementById("letter");
+
+let noCount = 0;
+
+noBtn.addEventListener("click", () => {
+  noCount++;
+
+  if (noCount === 1) noBtn.innerText = "Are you sure? 😏";
+  else if (noCount === 2) noBtn.innerText = "Think again 🙃";
+  else if (noCount === 3) noBtn.innerText = "Of course ❤️";
+  else {
+    openLetter();
+  }
+});
+
+yesBtn.addEventListener("click", openLetter);
+
+function openLetter() {
+  question.style.display = "none";
+  letter.style.display = "block";
+}
+</script>
+
+</body>
+</html>
